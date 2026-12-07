@@ -29,6 +29,13 @@ export async function loadMap() {
   });
   return Promise.race([library, new Promise((_, reject) => setTimeout(() => reject(new Error('El servicio de mapas no responde.')), 6500))]);
 }
+export function baseTiles(L) {
+  return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    className: 'rm-tiles',
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  });
+}
 const cache = new Map();
 let lastQuery = 0;
 export async function searchPlaces(text) {
@@ -91,10 +98,7 @@ export async function drawMap(container, events) {
       scrollWheelZoom: false
     }).setView([-14, -65], 3);
     disposeMapWhenRemoved(map, canvas);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
+    baseTiles(L).addTo(map);
     const group = L.markerClusterGroup ? L.markerClusterGroup({
       iconCreateFunction: c => L.divIcon({
         html: '<b>' + c.getChildCount() + '</b>',
@@ -126,7 +130,7 @@ export async function drawMap(container, events) {
       if (selected) selected.remove();
       selected = L.circleMarker(point, {
         radius: 9,
-        color: '#166245',
+        color: '#2e3bff',
         fillOpacity: .8
       }).addTo(map);
       const tip = document.createElement('span');

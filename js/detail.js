@@ -8,7 +8,7 @@ import {
   store
 } from './store.js';
 import {
-  loadMap, disposeMapWhenRemoved
+  loadMap, disposeMapWhenRemoved, baseTiles
 } from './map.js';
 
 const h = value => esc(String(value ?? ''));
@@ -140,19 +140,16 @@ async function mapRoute(node, e, path) {
     scrollWheelZoom: false
   }).setView(point, 14);
   disposeMapWhenRemoved(map, node);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  }).addTo(map);
+  baseTiles(L).addTo(map);
   const points = [point, ...path];
   if (path.length > 1) L.polyline(path, {
-    color: '#146148',
-    weight: 5
+    color: '#ff4f1f',
+    weight: 6
   }).addTo(map);
   L.circleMarker(point, {
     color: '#fff',
     weight: 3,
-    fillColor: '#164b37',
+    fillColor: '#2e3bff',
     fillOpacity: 1,
     radius: 9
   }).addTo(map).bindTooltip('Punto de encuentro');

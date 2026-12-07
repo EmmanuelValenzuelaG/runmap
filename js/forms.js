@@ -2,7 +2,7 @@ import {
   store
 } from './store.js';
 import {
-  loadMap, disposeMapWhenRemoved,
+  loadMap, disposeMapWhenRemoved, baseTiles,
   searchPlaces
 } from './map.js';
 import {
@@ -177,17 +177,17 @@ function setupMap(form, state) {
         radius: 8,
         color: '#fff',
         weight: 3,
-        fillColor: '#e4572d',
+        fillColor: '#2e3bff',
         fillOpacity: 1
       }).addTo(layer).bindTooltip('Punto de encuentro');
       if (state.route.length) {
         L.polyline(state.route, {
-          color: '#16764c',
+          color: '#ff4f1f',
           weight: 4
         }).addTo(layer);
         state.route.forEach(p => L.circleMarker(p, {
           radius: 3,
-          color: '#16764c',
+          color: '#ff4f1f',
           fillOpacity: 1
         }).addTo(layer));
       }
@@ -219,9 +219,7 @@ function setupMap(form, state) {
     map = L.map(node, {
       scrollWheelZoom: false
     }).setView(state.point ?? state.route[0] ?? [-33.4489, -70.6693], 13);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
+    baseTiles(L).addTo(map);
     layer = L.layerGroup().addTo(map);
     if (state.route.length > 1) map.fitBounds(L.latLngBounds(state.route), {
       padding: [20, 20]

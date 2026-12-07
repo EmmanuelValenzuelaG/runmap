@@ -1,0 +1,90 @@
+/* Tema pista/dorsal aplicado a la ficha del evento, formularios, perfil y panel. */
+
+/* ---------- Ficha del evento ---------- */
+.rd {
+  --rd-bg: var(--surface);
+  --rd-ink: var(--ink);
+  --rd-muted: var(--muted);
+  --rd-line: var(--ink);
+  --rd-tint: var(--soft);
+  --rd-accent: var(--tartan);
+  --rd-action-text: #fff
+}
+@media(prefers-color-scheme:dark) {
+  .rd { --rd-bg: var(--surface); --rd-ink: var(--ink); --rd-muted: var(--muted); --rd-line: var(--line); --rd-tint: var(--soft); --rd-accent: var(--tartan); --rd-action-text: #fff }
+}
+.rd h1, .rd h2, .rd-panel-head h1 { font-family: var(--display); text-transform: uppercase; letter-spacing: 0; line-height: .95 }
+.rd h1 { font-size: clamp(48px, 7vw, 96px); font-weight: 900 }
+.rd h2 { font-size: clamp(28px, 2.6vw, 36px); font-weight: 800 }
+.rd h3 { font-weight: 800 }
+.rd-back, .rd-link { color: var(--tartan) !important; font-weight: 800 }
+.rd-hero { border: 2px solid var(--ink); border-radius: 30px; box-shadow: 8px 8px 0 var(--hard); background: var(--tartan); min-height: clamp(300px, 36vw, 440px) }
+.rd-hero::after { background: linear-gradient(0deg, #0b0c18f0 0%, #0b0c1888 38%, #ff4f1f22 70%, transparent) }
+.rd-hero::before { content: ""; position: absolute; inset: auto 0 0 0; height: 12px; z-index: 1; background: repeating-linear-gradient(90deg, var(--tartan) 0 40px, var(--volt) 40px 80px, var(--cobalt) 80px 120px) }
+.rd-hero-text { padding-bottom: clamp(30px, 4.4vw, 54px) }
+.rd-tags span { border: 2px solid #0b0c18; background: var(--volt); color: #0b0c18; font-weight: 800 }
+.rd-tags span + span { background: #fff }
+.rd-card { border: 2px solid var(--ink); border-radius: 24px; box-shadow: var(--shadow) }
+@media(prefers-color-scheme:dark) { .rd-card { border-color: var(--line) } }
+.rd-sign { position: relative; overflow: hidden; border-top: 12px solid var(--tartan) !important }
+.rd-sign .rd-date { font-family: var(--display); font-size: 26px; font-weight: 800; text-transform: uppercase }
+.rd-sign .rd-countdown { font-weight: 800; color: var(--tartan) }
+.rd-price { background: var(--volt) !important; color: #0b0c18 !important; border: 2px solid #0b0c18; border-radius: 99px !important; font-weight: 800 }
+.rd .rd-btn, .rd .rd-outline { border-radius: 99px; min-height: 48px; padding: 11px 20px; font-weight: 800; border: 2px solid var(--ink) !important; transition: transform .15s, box-shadow .15s }
+.rd .rd-btn { background: var(--tartan); color: #fff; box-shadow: 4px 4px 0 var(--hard) }
+.rd .rd-outline { background: var(--surface); color: var(--ink) }
+.rd .rd-btn:hover, .rd .rd-outline:hover { filter: none; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--hard) }
+.rd-links button, .rd button:not(.rd-btn):not(.rd-outline) { border: 2px solid var(--ink); border-radius: 99px; padding: 8px 15px; min-height: 40px; background: var(--surface); color: var(--ink); font-weight: 700 }
+.rd progress { height: 14px; border: 2px solid var(--ink); border-radius: 99px }
+.rd progress::-webkit-progress-value { background: repeating-linear-gradient(-45deg, var(--tartan) 0 8px, #ff7a4d 8px 16px) }
+.rd progress::-moz-progress-bar { background: var(--tartan) }
+.rd-facts dd, .rd-metrics strong { font-family: var(--display); font-weight: 900 }
+.rd-facts dd { font-size: 30px; line-height: 1 }
+.rd-metrics > div { border: 2px solid var(--ink); border-radius: 18px; background: var(--surface); box-shadow: 4px 4px 0 var(--hard) }
+.rd-metrics > div:nth-child(1) { background: var(--tartan); color: #fff }
+.rd-metrics > div:nth-child(2) { background: var(--volt); color: #0b0c18 }
+.rd-metrics > div:nth-child(1) span, .rd-metrics > div:nth-child(2) span { color: inherit }
+.rd-map, .rd-elevation { border: 2px solid var(--ink); border-radius: 18px; overflow: hidden }
+.rd-elevation path, .rd-elevation polyline { stroke: var(--tartan) }
+.rd-temp { font-family: var(--display); font-weight: 900 }
+.rd-form input, .rd-form select, .rd-form textarea, .rd-filters input, .rd-filters select { border: 2px solid var(--ink) !important; border-radius: 12px !important; min-height: 46px; background: var(--bg) !important; color: var(--ink) !important; font-size: 16px }
+.rd-form input:focus, .rd-form select:focus, .rd-form textarea:focus { box-shadow: 3px 3px 0 var(--tartan); outline: 0 }
+.rd-form fieldset { border: 2px dashed var(--soft) !important; border-radius: 16px }
+.rd-check input { accent-color: var(--tartan); width: 20px; height: 20px }
+.rd-participant { border: 2px solid var(--ink) !important; border-radius: 16px; background: var(--surface) }
+.rd-status { font-weight: 800 }
+
+/* ---------- Formularios, cuenta y perfil ---------- */
+.rm-wrap { color: var(--ink) }
+.rm-wrap h1 { font: 900 clamp(52px, 7vw, 92px)/.9 var(--display); text-transform: uppercase; letter-spacing: 0 }
+.rm-wrap h2, .rm-wrap h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: 0; font-weight: 800; line-height: 1 }
+.rm-wrap h2 { font-size: 34px }
+.rm-wrap h3 { font-size: 24px }
+.rm-kicker, .rm-mini span { color: var(--tartan); font-weight: 800 }
+.rm-account { background: var(--surface); border: 2px solid var(--ink); border-radius: 28px; box-shadow: 8px 8px 0 var(--tartan); position: relative; overflow: hidden }
+.rm-account::before { content: ""; position: absolute; inset: 0 0 auto; height: 10px; background: repeating-linear-gradient(90deg, var(--tartan) 0 40px, var(--volt) 40px 80px, var(--cobalt) 80px 120px) }
+.rm-section { background: var(--surface); border: 2px solid var(--ink); border-radius: 22px; box-shadow: var(--shadow); padding: 26px }
+.rm-section legend { font: 800 26px/1 var(--display); text-transform: uppercase; background: var(--volt); color: #0b0c18; border: 2px solid #0b0c18; border-radius: 99px; padding: 6px 16px }
+.rm-field { font-weight: 700 }
+.rm-field input, .rm-field textarea, .rm-field select { border: 2px solid var(--ink); border-radius: 12px; background: var(--bg); color: var(--ink); min-height: 48px; font-size: 16px; transition: box-shadow .12s }
+.rm-field input:focus, .rm-field textarea:focus, .rm-field select:focus { outline: 0; box-shadow: 3px 3px 0 var(--tartan) }
+.rm-wrap :focus-visible { outline-color: var(--cobalt) }
+.rm-tick input { accent-color: var(--tartan); width: 20px; height: 20px }
+.rm-primary, .rm-secondary, .rm-danger { border-radius: 99px; min-height: 48px; padding: 11px 22px; border: 2px solid var(--ink) !important; font-weight: 800; transition: transform .15s, box-shadow .15s }
+.rm-primary { background: var(--tartan); color: #fff; box-shadow: 4px 4px 0 var(--hard) }
+.rm-secondary { background: var(--surface); color: var(--ink) }
+.rm-danger { background: var(--surface); color: #d92d0f; border-color: #d92d0f !important }
+.rm-primary:hover, .rm-secondary:hover, .rm-danger:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--hard) }
+.rm-link, .rm-text, .rm-result { color: var(--tartan); font-weight: 800 }
+.rm-builder-row { background: var(--bg); border: 2px dashed var(--ink); border-radius: 16px }
+.rm-error { background: #ffe3da; color: #8f1f05; border: 2px solid #d92d0f; border-radius: 14px; font-weight: 700 }
+.rm-map { border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; height: 380px }
+.rm-mini { border-bottom: 2px dashed var(--soft) }
+@media(prefers-color-scheme:dark) {
+  .rm-section, .rm-account { border-color: var(--line) }
+  .rm-error { background: #3a1408; color: #ffb39c }
+}
+@media(max-width:600px) {
+  .rm-section { padding: 18px }
+  .rm-map { height: 300px }
+}
