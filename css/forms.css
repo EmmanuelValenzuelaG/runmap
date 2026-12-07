@@ -1,0 +1,271 @@
+.rm-wrap {
+  max-width: 900px;
+  margin: 38px auto 80px;
+  padding: 0 22px;
+  color: #1c3024
+}
+.rm-account {
+  max-width: 490px;
+  background: white;
+  border: 1px solid #dbe3dc;
+  border-radius: 18px;
+  padding: 32px
+}
+.rm-wrap h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: -.045em;
+  line-height: 1.08;
+  margin: 12px 0 24px
+}
+.rm-wrap h2,
+.rm-wrap h3 {
+  letter-spacing: -.035em;
+  margin: 0 0 12px
+}
+.rm-wrap h3 a {
+  color: inherit;
+  text-decoration: none
+}
+.rm-wrap p {
+  margin: 8px 0 16px
+}
+.rm-intro,
+.rm-actions,
+.rm-add,
+.rm-mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap
+}
+.rm-kicker,
+.rm-mini span {
+  font-size: .8rem;
+  font-weight: 650;
+  color: #506457
+}
+.rm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px
+}
+.rm-stack,
+.rm-fields-list,
+.rm-builder-row,
+.rm-section {
+  display: grid;
+  gap: 16px
+}
+.rm-section {
+  margin: 0 0 16px;
+  padding: 22px;
+  border: 1px solid #d4dfd6;
+  background: white;
+  border-radius: 14px;
+  min-width: 0
+}
+.rm-section legend {
+  font-weight: 750;
+  padding: 0 8px;
+  font-size: 1.16rem
+}
+.rm-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: .9rem
+}
+.rm-field input,
+.rm-field textarea,
+.rm-field select {
+  font: inherit;
+  font-weight: 400;
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #bccbbf;
+  border-radius: 8px;
+  background: white;
+  color: #1a2921;
+  padding: 9px 12px;
+  box-sizing: border-box
+}
+.rm-field textarea {
+  resize: vertical
+}
+.rm-field[hidden],
+.rm-error[hidden] {
+  display: none
+}
+.rm-wrap :focus-visible {
+  outline: 3px solid #36935d;
+  outline-offset: 2px
+}
+.rm-tick {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: .94rem
+}
+.rm-tick input {
+  width: 17px;
+  height: 17px;
+  accent-color: #21613d
+}
+.rm-primary,
+.rm-secondary,
+.rm-danger,
+.rm-text,
+.rm-result {
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer
+}
+.rm-primary,
+.rm-secondary,
+.rm-danger {
+  border-radius: 8px;
+  padding: 10px 17px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 41px;
+  width: fit-content
+}
+.rm-primary {
+  color: white;
+  background: #195d3d;
+  border: 1px solid #195d3d
+}
+.rm-secondary {
+  color: #254c32;
+  background: #f5f8f4;
+  border: 1px solid #c7d4c8
+}
+.rm-danger {
+  color: #92352a;
+  background: white;
+  border: 1px solid #dfc6c2
+}
+.rm-link,
+.rm-text,
+.rm-result {
+  color: #1a6141;
+  font-weight: 650
+}
+.rm-text,
+.rm-result {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 4px 0
+}
+.rm-result {
+  display: block
+}
+.rm-actions {
+  justify-content: flex-start
+}
+.rm-add {
+  align-items: flex-end;
+  justify-content: flex-start
+}
+.rm-add .rm-field {
+  flex: 1;
+  min-width: min(100%, 220px)
+}
+.rm-builder-row {
+  padding: 14px;
+  background: #f7f9f6;
+  border: 1px solid #d9e2da;
+  border-radius: 8px;
+  margin-bottom: 12px
+}
+.rm-error {
+  padding: 12px;
+  background: #fff1ec;
+  color: #832f1d;
+  border-radius: 8px
+}
+.rm-map {
+  height: 320px;
+  isolation: isolate;
+  border-radius: 10px;
+  background: #e9efe8
+}
+.rm-map[hidden] {
+  display: none
+}
+.rm-mini {
+  border-bottom: 1px solid #dde5de;
+  padding: 8px 0 14px
+}
+.rm-mini h3 {
+  margin: 5px 0
+}
+.rm-coords summary {
+  cursor: pointer;
+  font-weight: 600
+}
+.rm-coords[open] summary,
+.rm-coords .rm-grid {
+  margin-bottom: 12px
+}
+.rm-wrap button:disabled {
+  opacity: .55;
+  cursor: wait
+}
+@media(max-width:600px) {
+  .rm-wrap {
+    margin: 22px auto 55px;
+    padding: 0 16px
+  }
+  .rm-account {
+    margin: 22px 12px;
+    padding: 24px
+  }
+  .rm-grid {
+    grid-template-columns: 1fr
+  }
+  .rm-section {
+    padding: 15px
+  }
+  .rm-map {
+    height: 250px
+  }
+  .rm-actions {
+    gap: 10px
+  }
+}
+@media(prefers-color-scheme:dark) {
+  .rm-wrap {
+    color: var(--ink)
+  }
+  .rm-account,
+  .rm-section,
+  .rm-builder-row {
+    background: var(--surface);
+    border-color: var(--line)
+  }
+  .rm-field input,
+  .rm-field textarea,
+  .rm-field select {
+    background: var(--bg);
+    border-color: var(--line);
+    color: var(--ink)
+  }
+  .rm-kicker,
+  .rm-mini span {
+    color: var(--muted)
+  }
+  .rm-link,
+  .rm-text,
+  .rm-result {
+    color: var(--green)
+  }
+  .rm-mini {
+    border-color: var(--line)
+  }
+}
